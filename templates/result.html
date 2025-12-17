@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container">
+
+<div class="card">
+<h3>Patient Summary</h3>
+{% for k,v in patient_summary.items() %}
+<p><b>{{ k }}:</b> {{ v }}</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h3>Prediction</h3>
+<p><b>{{ "High Risk" if prediction else "Low Risk" }}</b></p>
+<p>Confidence: {{ probability }}%</p>
+<canvas id="conf"></canvas>
+</div>
+
+<div class="card">
+<h3>AI Explanation</h3>
+<p>{{ explanation }}</p>
+</div>
+
+<div class="card">
+<h3>Top Features</h3>
+<canvas id="feat"></canvas>
+</div>
+
+<div class="card">
+<a href="/{{ pdf_path }}" download>
+<button>Download PDF Report</button>
+</a>
+</div>
+
+</div>
+
+<script>
+new Chart(conf,{type:'doughnut',data:{labels:['Confidence','Uncertainty'],
+datasets:[{data:[{{probability}},{{100-probability}}]}]}});
+
+new Chart(feat,{type:'bar',data:{labels:{{feat_names|tojson}},
+datasets:[{data:{{feat_scores|tojson}}}]},options:{indexAxis:'y'}});
+</script>
+
+  </body>
+</html>
