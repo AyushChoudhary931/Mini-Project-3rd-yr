@@ -127,7 +127,7 @@ aqua_health_dashboard/
 
 ⚙️ Installation & Setup
 1️⃣ Clone the Repository
-git clone https://github.com/your-username/aqua-health-dashboard.git
+git clone https://github.com/AyushChoudhary931/Mini-Project-3rd-yr.git
 cd aqua-health-dashboard
 
 2️⃣ Create Virtual Environment
